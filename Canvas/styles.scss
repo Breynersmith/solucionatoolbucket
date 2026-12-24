@@ -1,0 +1,266 @@
+@import 'assets/scss/main/_variables';
+
+textarea::-webkit-input-placeholder {
+  color: grey;
+}
+
+textarea:-moz-placeholder {
+  color: grey;
+}
+
+textarea:-ms-input-placeholder {
+  color: grey;
+}
+
+textarea::placeholder {
+  color: grey;
+}
+
+
+.audio-player-dashboard {
+  position: absolute;
+  /* Permite moverlo libremente */
+  cursor: move;
+  /* Cambia el cursor al arrastrar */
+}
+
+.ds-play {
+  display: none;
+}
+
+.current-page-indicator-modern {
+  position: absolute;
+  top: 15px;
+  left: 50px;
+  font-weight: bold;
+  background: transparent;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 3;
+
+  @media (max-width: 576px) {
+    left: 40px;
+  }
+}
+
+.current-page-indicator-modern.current-page-indicator--book {
+  top: 48px;
+  left: 270px;
+}
+
+.current-page-indicator-modern p,
+.current-page-indicator-clasic p {
+  padding: 0px;
+  margin: 5px;
+  vertical-align: middle;
+  font-size: 1.2em;
+}
+
+.current-page-indicator-modern img,
+.current-page-indicator-clasic img {
+  height: 23px;
+  cursor: pointer;
+}
+
+.page-icon--left {
+  left: 4px;
+}
+
+.page-icon--right {
+  right: 0;
+  right: 4px;
+}
+
+.noselect {
+  -webkit-touch-callout: none;
+  /* iOS Safari */
+  -webkit-user-select: none;
+  /* Safari */
+  -khtml-user-select: none;
+  /* Konqueror HTML */
+  -moz-user-select: none;
+  /* Old versions of Firefox */
+  -ms-user-select: none;
+  /* Internet Explorer/Edge */
+  user-select: none;
+  /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+}
+
+.zoomScale {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #c0bebe;
+  opacity: 0.8;
+  color: black;
+  z-index: 1000;
+  padding: 2px;
+  border-radius: 4px;
+}
+
+#capture {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  overflow: hidden;
+
+  #canvas-image {
+    height: 31px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 7px;
+    padding-left: 36px;
+
+    &.mode-blur {
+      filter: blur(3px);
+    }
+  }
+}
+
+.btn-canvas {
+  position: relative;
+  top: 0;
+  left: 10px;
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+
+  div {
+    margin: 0 5px;
+    position: relative;
+    width: 20px;
+    height: 20px;
+  }
+
+  img {
+    height: 20px;
+    width: 20px;
+    margin: 0 10px;
+    cursor: pointer;
+
+    &.cancel {
+      height: 24px;
+      width: 24px;
+      transform: rotate(45deg);
+    }
+  }
+
+  .buttonsContainers {
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    margin: 0 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    padding: 0px;
+  }
+
+  .buttons-animations-1 {
+    animation-name: colors;
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+
+    @keyframes colors {
+      0% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+  }
+
+  .savedFileMessage {
+    width: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    p {
+      text-transform: capitalize;
+      margin-bottom: 0;
+      margin: 0 !important;
+      border: 2px solid #615dce;
+      color: #615dce;
+      padding: 0 5px;
+      font-weight: 600;
+    }
+  }
+
+  .buttons-animations-3 {
+    animation-name: colors3;
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+
+    @keyframes colors3 {
+      0% {
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    flex-direction: column;
+    row-gap: 10px;
+    align-items: flex-end;
+  }
+}
+
+.whiteboard-container-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/*************************************** RESPONSIVE *************************************/
+
+@media only screen and (max-width: 480px) and (min-width: 5px) {
+
+  .current-page-indicator-modern img,
+  .current-page-indicator-clasic img {
+    height: 20px;
+    cursor: pointer;
+  }
+}
+/* Paso 12: celular en horizontal, herramientas en dos columnas: la cabecera
+   de la pizarra se aparta para que no la tapen */
+body.branak-tools-two-columns .current-page-indicator-modern {
+  left: 105px;
+}
+
+/* Paso 12: en el celular el lienzo de la pizarra termina encima de la barra
+   de iconos de abajo: no se dibuja debajo de los iconos ni se ven trazos
+   tapados por ellos. (En el libro la hoja ya termina encima de la barra.) */
+@media (max-width: 576px), (max-height: 500px) {
+  #capture.capture--above-bar {
+    height: auto;
+    bottom: 48px;
+  }
+}
